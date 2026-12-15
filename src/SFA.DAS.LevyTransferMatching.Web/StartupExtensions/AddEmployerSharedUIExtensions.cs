@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.Configuration;
 using SFA.DAS.Employer.Shared.UI;
-using SFA.DAS.EmployerUrlHelper;
 using SFA.DAS.LevyTransferMatching.Web.Models.Shared;
 
 namespace SFA.DAS.LevyTransferMatching.Web.StartupExtensions;
@@ -13,12 +12,12 @@ public static class AddEmployerSharedUiExtensions
 
         services.AddSingleton<ICookieBannerViewModel>(provider =>
         {
-            var maLinkGenerator = provider.GetService<ILinkGenerator>();
+            var urlBuilder = provider.GetService<UrlBuilder>();
 
             return new CookieBannerViewModel
             {
-                CookieDetailsUrl = maLinkGenerator.AccountsLink("cookieConsent/details"),
-                CookieConsentUrl = maLinkGenerator.AccountsLink("cookieConsent"),
+                CookieDetailsUrl = urlBuilder.AccountsLink("Cookies") + "/details",
+                CookieConsentUrl = urlBuilder.AccountsLink("Cookies"),
             };
         });
     }

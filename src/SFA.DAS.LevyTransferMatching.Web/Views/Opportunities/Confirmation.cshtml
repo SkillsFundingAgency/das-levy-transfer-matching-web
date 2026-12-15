@@ -1,5 +1,5 @@
 ﻿@using SFA.DAS.LevyTransferMatching.Web.Models.Opportunities
-@inject SFA.DAS.EmployerUrlHelper.ILinkGenerator LinkGenerator
+@inject SFA.DAS.Employer.Shared.UI.UrlBuilder UrlBuilder
 @model ConfirmationViewModel
 @{
     ViewData["Title"] = "Application Confirmation";
@@ -40,7 +40,7 @@
                 </p>
 
                 <p>
-                    <a href="@LinkGenerator.AccountsLink($"accounts/{Model.EncodedAccountId}/teams")" class="govuk-link govuk-link--no-visited-state" )>Go to my account</a>
+                    <a href="@UrlBuilder.AccountsLink("AccountsHome", Model.EncodedAccountId)" class="govuk-link govuk-link--no-visited-state" )>Go to my account</a>
                 </p>
             </div>
         </div>

@@ -1,5 +1,5 @@
 ﻿@using SFA.DAS.LevyTransferMatching.Web.Models.Pledges
-@inject SFA.DAS.EmployerUrlHelper.ILinkGenerator LinkGenerator
+@inject SFA.DAS.Employer.Shared.UI.UrlBuilder UrlBuilder
 @model ConfirmationViewModel
 @{
     ViewData["Title"] = "Pledge Confirmation";
@@ -38,7 +38,8 @@
                     <p>
                         <a href="@Url.Action("Pledges", "Pledges", new { EncodedAccountId = Model.EncodedAccountId })" class="govuk-link govuk-link--no-visited-state">View your pledges</a>
                     </p>
-                    <a href="@LinkGenerator.FinanceLink($"accounts/{Model.EncodedAccountId}/transfers")" class="govuk-back-link">Back to transfers</a>
+                    @* STOPGAP: no MaRoutes.Finance route for "accounts/{id}/transfers"; AccountsFinance is the closest match *@
+                    <a href="@UrlBuilder.FinanceLink("AccountsFinance", Model.EncodedAccountId)" class="govuk-back-link">Back to transfers</a>
                 </div>
             </div>
         </div>
