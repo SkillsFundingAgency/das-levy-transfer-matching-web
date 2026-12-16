@@ -20,7 +20,6 @@
 
     @if (Model.RenderCanUseTransferFundsStartButton)
     {
-        @* STOPGAP: no MaRoutes.CommitmentsV2 route for "unapproved/legalEntity/create"; reusing ApprenticesHome ("/{0}") with the full path as its argument *@
         <p class="govuk-!-margin-bottom-5 govuk-!-margin-top-5">
             <a href="@UrlBuilder.CommitmentsV2Link("ApprenticesHome", $"{Model.EncodedAccountId}/unapproved/legalEntity/create?encodedpledgeapplicationid={Model.EncodedApplicationId}&transferConnectionCode={Model.EncodedSenderPublicAccountId}")"
                    class="govuk-button govuk-!-margin-bottom-0">

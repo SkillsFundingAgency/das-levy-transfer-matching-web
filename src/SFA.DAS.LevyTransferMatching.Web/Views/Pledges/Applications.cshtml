@@ -10,8 +10,7 @@
     var breadCrumbs = new List<Tuple<string, string>>
     {
         new(UrlBuilder.AccountsLink("AccountsHome", Model.EncodedAccountId), "Home"),
-        // STOPGAP: no MaRoutes.Finance route for "accounts/{id}/transfers"; AccountsFinance is the closest match
-        new(UrlBuilder.FinanceLink("AccountsFinance", Model.EncodedAccountId), "Your transfers"),
+        new(UrlBuilder.FinanceLink("AccountsTransfers", Model.EncodedAccountId), "Your transfers"),
         new($"/accounts/{Model.EncodedAccountId}/pledges", "My transfer pledges"),
         new("", $"Transfer pledge {Model.EncodedPledgeId}")
     };

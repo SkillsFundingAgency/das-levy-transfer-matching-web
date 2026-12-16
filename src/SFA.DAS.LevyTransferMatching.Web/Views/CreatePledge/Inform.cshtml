@@ -9,8 +9,7 @@
     ViewBag.ZenDeskLabel = "LTM-S-start";
 }
 
-@* STOPGAP: no MaRoutes.Finance route for "accounts/{id}/transfers"; AccountsFinance is the closest match *@
-<a href="@UrlBuilder.FinanceLink("AccountsFinance", Model.EncodedAccountId)" class="govuk-back-link">Back</a>
+<a href="@UrlBuilder.FinanceLink("AccountsTransfers", Model.EncodedAccountId)" class="govuk-back-link">Back</a>
 <main class="govuk-main-wrapper govuk-main-wrapper--auto-spacing" id="main-content">
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
@@ -32,7 +31,8 @@
             <div class="govuk-button-group govuk-!-margin-top-5">
                 <a class="govuk-button" data-module="govuk-button"
                     href="@Url.Action("Create", "CreatePledge", new CreateRequest { EncodedAccountId = Model.EncodedAccountId, CacheKey = Model.CacheKey }, true)">Start</a>
-                <a class="govuk-link" href="@UrlBuilder.FinanceLink("AccountsFinance", Model.EncodedAccountId)">Cancel
+                <a class="govuk-link" href="@UrlBuilder.FinanceLink("AccountsTransfers", Model.EncodedAccountId)">
+                    Cancel
                     pledge</a>
             </div>
         </div>

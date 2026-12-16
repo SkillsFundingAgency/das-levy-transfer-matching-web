@@ -38,8 +38,7 @@
                     <p>
                         <a href="@Url.Action("Pledges", "Pledges", new { EncodedAccountId = Model.EncodedAccountId })" class="govuk-link govuk-link--no-visited-state">View your pledges</a>
                     </p>
-                    @* STOPGAP: no MaRoutes.Finance route for "accounts/{id}/transfers"; AccountsFinance is the closest match *@
-                    <a href="@UrlBuilder.FinanceLink("AccountsFinance", Model.EncodedAccountId)" class="govuk-back-link">Back to transfers</a>
+                    <a href="@UrlBuilder.FinanceLink("AccountsTransfers", Model.EncodedAccountId)" class="govuk-back-link">Back to transfers</a>
                 </div>
             </div>
         </div>
