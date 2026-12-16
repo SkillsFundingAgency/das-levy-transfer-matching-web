@@ -1,4 +1,5 @@
 ﻿using SFA.DAS.GovUK.Auth.Authentication;
+using PolicyNames = SFA.DAS.LevyTransferMatching.Web.Authentication.PolicyNames;
 using SFA.DAS.LevyTransferMatching.Infrastructure.Configuration;
 using SFA.DAS.LevyTransferMatching.Web.Authentication;
 
