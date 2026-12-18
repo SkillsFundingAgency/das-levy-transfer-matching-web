@@ -1,5 +1,6 @@
 ﻿@using SFA.DAS.LevyTransferMatching.Domain.Extensions
 @model SFA.DAS.LevyTransferMatching.Web.Models.Pledges.PledgesViewModel
+@inject SFA.DAS.Employer.Shared.UI.UrlBuilder UrlBuilder
 
 @{
     ViewData["Title"] = "My transfer pledges";
@@ -11,11 +12,11 @@
     <ol class="govuk-breadcrumbs__list">
         <li class="govuk-breadcrumbs__list-item">
             <a class="govuk-breadcrumbs__link"
-                href="@Url.AccountsLink($"accounts/{Model.EncodedAccountId}/teams")">Home</a>
+                href="@UrlBuilder.AccountsLink("AccountsHome", Model.EncodedAccountId)">Home</a>
         </li>
         <li class="govuk-breadcrumbs__list-item">
             <a class="govuk-breadcrumbs__link"
-                href="@Url.FinanceLink($"accounts/{Model.EncodedAccountId}/transfers")">Your transfers</a>
+               href="@UrlBuilder.FinanceLink("AccountsTransfers", Model.EncodedAccountId)">Your transfers</a>
         </li>
         <li class="govuk-breadcrumbs__list-item">My transfer pledges</li>
     </ol>

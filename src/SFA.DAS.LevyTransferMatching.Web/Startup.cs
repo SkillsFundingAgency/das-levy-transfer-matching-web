@@ -2,7 +2,6 @@ using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.Extensions.Configuration;
 using SFA.DAS.Employer.Shared.UI;
-using SFA.DAS.EmployerUrlHelper.DependencyResolution;
 using SFA.DAS.GovUK.Auth.Extensions;
 using SFA.DAS.LevyTransferMatching.Infrastructure.Configuration;
 using SFA.DAS.LevyTransferMatching.Web.Attributes;
@@ -69,7 +68,6 @@ public class Startup(IConfiguration configuration, IHostEnvironment environment)
         services.AddHttpContextAccessor();
         services.AddServiceRegistrations();
         services.AddEmployerSharedUi(_configuration);
-        services.AddEmployerUrlHelper();
         services.AddAsyncValidators();
         services.AddSingleton<IActionContextAccessor, ActionContextAccessor>();
         services.AddApplicationInsightsTelemetry();
