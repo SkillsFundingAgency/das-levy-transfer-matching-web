@@ -13,10 +13,10 @@ public static class AddEmployerSharedUiExtensions
         services.AddSingleton<ICookieBannerViewModel>(provider =>
         {
             var urlBuilder = provider.GetService<UrlBuilder>();
-
+            
             return new CookieBannerViewModel
             {
-                CookieDetailsUrl = urlBuilder.AccountsLink("Cookies") + "/details",
+                CookieDetailsUrl = urlBuilder.AccountsLink("CookieDetails"),
                 CookieConsentUrl = urlBuilder.AccountsLink("Cookies"),
             };
         });
