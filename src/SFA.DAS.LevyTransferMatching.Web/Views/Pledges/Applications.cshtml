@@ -1,7 +1,7 @@
 ﻿@using SFA.DAS.LevyTransferMatching.Domain.Extensions
 @using SFA.DAS.LevyTransferMatching.Domain.Types
 @model SFA.DAS.LevyTransferMatching.Web.Models.Pledges.ApplicationsViewModel
-@inject SFA.DAS.EmployerUrlHelper.ILinkGenerator LinkGenerator
+@inject SFA.DAS.Employer.Shared.UI.UrlBuilder UrlBuilder
 @{
     ViewData["Title"] = "Transfer pledge";
     ViewBag.GaData.Vpv = "/accounts/applications";
@@ -9,8 +9,8 @@
 
     var breadCrumbs = new List<Tuple<string, string>>
     {
-        new(LinkGenerator.AccountsLink($"accounts/{Model.EncodedAccountId}/teams"), "Home"),
-        new(LinkGenerator.FinanceLink($"accounts/{Model.EncodedAccountId}/transfers"), "Your transfers"),
+        new(UrlBuilder.AccountsLink("AccountsHome", Model.EncodedAccountId), "Home"),
+        new(UrlBuilder.FinanceLink("AccountsTransfers", Model.EncodedAccountId), "Your transfers"),
         new($"/accounts/{Model.EncodedAccountId}/pledges", "My transfer pledges"),
         new("", $"Transfer pledge {Model.EncodedPledgeId}")
     };

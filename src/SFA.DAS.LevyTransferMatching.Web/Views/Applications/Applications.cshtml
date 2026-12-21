@@ -1,6 +1,6 @@
-﻿@using SFA.DAS.EmployerUrlHelper
+﻿@using SFA.DAS.Employer.Shared.UI
 @using SFA.DAS.LevyTransferMatching.Domain.Extensions
-@inject ILinkGenerator LinkGenerator
+@inject UrlBuilder UrlBuilder
 @model SFA.DAS.LevyTransferMatching.Web.Models.Applications.GetApplicationsViewModel
 
 @{
@@ -10,8 +10,8 @@
 
     var breadCrumbs = new List<Tuple<string, string>>
     {
-        new(LinkGenerator.AccountsLink($"accounts/{Model.EncodedAccountId}/teams"), "Home"),
-        new(LinkGenerator.FinanceLink($"accounts/{Model.EncodedAccountId}/transfers"), "Manage Transfers"),
+        new(UrlBuilder.AccountsLink("AccountsHome", Model.EncodedAccountId), "Home"),
+        new(UrlBuilder.FinanceLink("AccountsTransfers", Model.EncodedAccountId), "Manage Transfers"),
         new("", "My applications")
     };
 }
